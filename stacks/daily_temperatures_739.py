@@ -11,6 +11,34 @@ Input: temperatures = [30,40,50,60]
 Output: [1,1,1,0]"""
 
 
+#Approach: Using stack
+# TC: O(n)
+# SC: O(n) (for using stack)
+
+def dailyTemperatures(temperatures: list[int]) -> list[int]:
+
+    result = [0] * len(temperatures)
+    n = len(temperatures)
+    
+    stack= []
+    
+
+    for i in range(n-1, -1, -1):
+        while stack and temperatures[i] >= temperatures[stack[-1]]:
+            stack.pop()
+            
+        if stack:
+            result[i] = stack[-1] - i
+
+        stack.append(i)
+         
+    
+    return result
+
+
+#Approach: Brute force - forloops 
+# TC: O(n^2)
+# SC: O(1)
 def dailyTemperatures(temperatures: list[int]) -> list[int]:
 
     result = [0] * len(temperatures)
